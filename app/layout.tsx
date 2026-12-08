@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
 import JsonLd from "@/components/JsonLd";
+import ThemeScripts from "@/components/ThemeScripts";
 import { SITE_URL, organizationLd, websiteLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -32,7 +33,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html className="no-js" lang="en" suppressHydrationWarning>
+    <html className="no-js" lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <meta charSet="UTF-8" />
         <meta httpEquiv="x-ua-compatible" content="ie=edge" />
@@ -71,23 +72,7 @@ export default function RootLayout({
       <body>
         <JsonLd data={[organizationLd(), websiteLd()]} />
         {children}
-
-        {/* JS – jQuery must load first */}
-        <Script src="/assets/js/vendor/jquery-3.7.1.min.js" strategy="beforeInteractive" />
-        <Script src="/assets/js/jquery.counterup.min.js" strategy="afterInteractive" />
-        <Script src="/assets/js/waypoints.min.js" strategy="afterInteractive" />
-        <Script src="/assets/js/bootstrap.min.js" strategy="afterInteractive" />
-        <Script src="/assets/js/jquery.meanmenu.js" strategy="afterInteractive" />
-        <Script src="/assets/js/swiper-bundle.min.js" strategy="afterInteractive" />
-        <Script src="/assets/js/isotope.pkgd.min.js" strategy="afterInteractive" />
-        <Script src="/assets/js/imagesloaded.pkgd.min.js" strategy="afterInteractive" />
-        <Script src="/assets/js/gsap.min.js" strategy="afterInteractive" />
-        <Script src="/assets/js/ScrollTrigger.min.js" strategy="afterInteractive" />
-        <Script src="/assets/js/SplitText.js" strategy="afterInteractive" />
-        <Script src="/assets/js/smooth-scroll.js" strategy="afterInteractive" />
-        <Script src="/assets/js/venobox.min.js" strategy="afterInteractive" />
-        <Script src="/assets/js/wow.min.js" strategy="afterInteractive" />
-        <Script src="/assets/js/theme.js?v=hydrate" strategy="afterInteractive" />
+        <ThemeScripts />
       </body>
     </html>
   );

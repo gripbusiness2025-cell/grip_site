@@ -383,17 +383,6 @@ export default function ChapterDetail({
               </a>
             </div>
 
-            <div className="chapter-info-box chapter-info-count">
-              <h4>Associate Count</h4>
-              {loading ? (
-                <div className="sk-count-wrap">
-                  <div className="sk-count-number" />
-                </div>
-              ) : (
-                <div className="chapter-count-number">{totalAssociates || "—"}</div>
-              )}
-            </div>
-
             <div className="chapter-info-box chapter-info-actions">
               <a href="https://user.gripforum.com/" target="_blank" rel="noreferrer" className="chapter-action-btn">
                 Visit Us! <i className="fa-solid fa-arrow-right" />
@@ -546,8 +535,8 @@ export default function ChapterDetail({
         .chapter-hero-content p { font-size:1rem; opacity:.9; margin:0; color:#fff !important; }
 
         .chapter-info-section { background:#fff; padding:48px 0; border-bottom:1px solid #eee; }
-        .chapter-info-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:40px; align-items:start; }
-        @media(max-width:768px){ .chapter-info-grid { grid-template-columns:1fr; } }
+        .chapter-info-grid { display:grid; grid-template-columns:1fr minmax(260px, 360px); gap:40px; align-items:center; }
+        @media(max-width:768px){ .chapter-info-grid { grid-template-columns:1fr; align-items:start; } }
         .chapter-info-box h4 { font-size:1.1rem; font-weight:700; border-bottom:3px solid #c1272d; padding-bottom:8px; margin-bottom:16px; display:inline-block; }
         .chapter-info-box p { margin-bottom:6px; font-size:14px; color:#444; }
         .chapter-count-number { font-size:4rem; font-weight:800; color:#c1272d; line-height:1; margin-bottom:8px; }
