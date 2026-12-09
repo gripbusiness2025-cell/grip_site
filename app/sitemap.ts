@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL, getChapterList, slugify, visibleZoneChapters, zoneSlugs } from "@/lib/seo";
 import { getAllMembers, isMemberId } from "@/lib/members";
+import { getAllPosts } from "@/lib/blog";
 
 // Rebuilt at most once an hour, so new zones, chapters and members appear automatically
 export const revalidate = 3600;
@@ -13,6 +14,7 @@ const STATIC_PAGES = [
   "/franchising",
   "/franchise-partners",
   "/upcoming-events",
+  "/blog",
   "/membership-policies",
   "/enquiry",
   "/faq",
@@ -55,6 +57,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       urls.push({ url: `${SITE_URL}/${zone}/${ch}/members`, lastModified: now, changeFrequency: "weekly", priority: 0.6 });
       urls.push({ url: `${SITE_URL}/${zone}/${ch}/gallery`, lastModified: now, changeFrequency: "monthly", priority: 0.5 });
     }
+  }
+
+  for (const post of getAllPosts()) {
+    urls.push({
+      url: `${SITE_URL}/blog/${post.slug}`,
+      lastModified: new Date(post.updated || post.date),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    });
   }
 
   const members = (await getAllMembers()) || [];
