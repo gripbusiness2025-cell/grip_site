@@ -14,9 +14,9 @@ const PROD   = "https://api.gripforum.com/api";
 const LOCAL  = "http://127.0.0.1:4002/api";
 const IMAGE_URL = "https://api.gripforum.com/api/public";
 
-/** Prefer local backend in dev (has isTeamHead); always fall back to live. */
+/** Only query local backend when explicitly opted in via GRIP_USE_LOCAL_API=1 or GRIP_API_BASE; avoids Next.js fetch-cache serving stale 127.0.0.1 snapshots when local server is stopped. */
 const API_BASES = [
-  ...(process.env.NODE_ENV !== "production" || process.env.GRIP_USE_LOCAL_API === "1"
+  ...(process.env.GRIP_USE_LOCAL_API === "1" || process.env.GRIP_API_BASE
     ? [process.env.GRIP_API_BASE || LOCAL]
     : []),
   process.env.GRIP_API_BASE_PROD || PROD,
@@ -44,6 +44,16 @@ function backends(...path: string[]) {
 
 function slugify(s: string) {
   return (s || "").toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
+
+function isMemberRecordActive(m: any): boolean {
+  if (!m || typeof m !== "object") return false;
+  if (m.isDelete !== undefined && Number(m.isDelete) === 1) return false;
+  if (m.isActive !== undefined && Number(m.isActive) !== 1 && m.isActive !== true) return false;
+  if (m.status !== undefined && String(m.status).trim() !== "") {
+    if (String(m.status).toLowerCase().trim() !== "active") return false;
+  }
+  return true;
 }
 
 export type ChapterMembersResult = {
@@ -132,32 +142,60 @@ export async function getChapterMembers(chapterSlug: string, zoneSlug: string): 
       });
     }
 
+    // Authoritative active member IDs from /admin/chapters/:id (excludes status:"decline"/inactive/deleted)
+    const activeMemberIds: Set<string> | null = Array.isArray(chapterDetail.members)
+      ? new Set(
+          chapterDetail.members
+            .filter(isMemberRecordActive)
+            .map((m: any) => String(m.id || m._id || m.memberId || "").trim())
+            .filter(Boolean)
+        )
+      : null;
+
+    const isAllowedActiveMember = (m: any) => {
+      if (!isMemberRecordActive(m)) return false;
+      if (!activeMemberIds) return true;
+      const id = String(m.id || m._id || m.memberId || "").trim();
+      return Boolean(id) && activeMemberIds.has(id);
+    };
+
     let members: any[] = [];
 
     if (headTableRoles.length || associateList.length) {
-      // New public endpoint available — use structured data
+      // New public endpoint available — filter against active chapter members
+      const activeHeadTable = headTableRoles.filter(isAllowedActiveMember);
+      const activeAssociates = associateList.filter(isAllowedActiveMember);
+
+      const seenIds = new Set<string>();
       const norm = (arr: any[], defaultRole: string) =>
-        arr.map((m: any) => {
-          const id = String(m.id || m._id || m.memberId || "");
-          const link = m.profileLink || linkMap[id] || "";
-          const role = m.role || m.roleName || m.position || m.chapterRole || defaultRole;
-          return {
-            _id: id,
-            name: m.name || "—",
-            role,
-            chapterRole: role,
-            company: m.company || m.companyName || "",
-            email: m.email || "",
-            phone: m.phone || m.mobileNumber || "",
-            photo: photoUrl(m.profileImage),
-            profileLink: link,
-            isTeamHead: !!m.isTeamHead,
-          };
-        });
-      members = [...norm(headTableRoles, "Head Team"), ...norm(associateList, "Associate")];
+        arr
+          .map((m: any) => {
+            const id = String(m.id || m._id || m.memberId || "").trim();
+            const link = m.profileLink || linkMap[id] || "";
+            const role = m.role || m.roleName || m.position || m.chapterRole || defaultRole;
+            return {
+              _id: id,
+              name: m.name || "—",
+              role,
+              chapterRole: role,
+              company: m.company || m.companyName || "",
+              email: m.email || "",
+              phone: m.phone || m.mobileNumber || "",
+              photo: photoUrl(m.profileImage),
+              profileLink: link,
+              isTeamHead: !!m.isTeamHead,
+            };
+          })
+          .filter((m) => {
+            if (!m._id || seenIds.has(m._id)) return false;
+            seenIds.add(m._id);
+            return true;
+          });
+
+      members = [...norm(activeHeadTable, "Head Team"), ...norm(activeAssociates, "Associate")];
 
       // Enrich isTeamHead from mobile headTableMembers if public payload omitted it
-      const headUsers: any[] = headJson.data || [];
+      const headUsers: any[] = (headJson.data || []).filter(isAllowedActiveMember);
       if (headUsers.length) {
         const headFlag = new Map(
           headUsers.map((u: any) => [String(u.id || u._id), !!u.isTeamHead])
@@ -168,9 +206,9 @@ export async function getChapterMembers(chapterSlug: string, zoneSlug: string): 
         }));
       }
     } else {
-      // Legacy fallback: headTableUsers (CID/Mentors) + all chapter members
-      const headUsers: any[] = headJson.data || [];
-      const allMembers: any[] = chapterDetail.members || [];
+      // Legacy fallback: headTableUsers + active chapter members
+      const headUsers: any[] = (headJson.data || []).filter(isAllowedActiveMember);
+      const allMembers: any[] = (chapterDetail.members || []).filter(isMemberRecordActive);
 
       const headIds   = new Set(headUsers.map((u: any) => String(u.id || u._id)).filter(id => id !== "undefined"));
       const headNames = new Set(headUsers.map((u: any) => (u.name || "").toLowerCase().trim()));
@@ -211,7 +249,7 @@ export async function getChapterMembers(chapterSlug: string, zoneSlug: string): 
             company: m.companyName || "",
             email: m.email || "",
             phone: m.mobileNumber || "",
-            photo: null,
+            photo: photoUrl(m.profileImage),
             profileLink: link,
           };
         });
@@ -224,6 +262,13 @@ export async function getChapterMembers(chapterSlug: string, zoneSlug: string): 
       ? `${IMAGE_URL}/${bgImage.docPath}/${bgImage.docName}`
       : null;
 
+    const activeIdSet = new Set(members.map((m) => String(m._id)));
+    const filteredMemberLinks = Array.isArray(memberLinks)
+      ? memberLinks.filter((item: any) =>
+          activeIdSet.has(String(item.memberId || item.id || item._id || "").trim())
+        )
+      : [];
+
     const chapterInfo = {
       name:            matched.chapterName,
       weekday:         matched.weekday || chapterDetail.weekday || "",
@@ -231,9 +276,9 @@ export async function getChapterMembers(chapterSlug: string, zoneSlug: string): 
       stateName:       matched.stateName || "",
       venue:           matched.venue || matched.stateName || "",
       meetingTime:     matched.meetingTime || "7:00 AM",
-      totalAssociates: chapterDetail.memberCount ?? members.length,
+      totalAssociates: members.length,
       bgImageUrl,
-      memberLinks,
+      memberLinks:     filteredMemberLinks,
     };
 
     return { members, total: chapterInfo.totalAssociates, chapterInfo, found: true };

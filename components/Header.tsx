@@ -23,6 +23,23 @@ export default function Header({ menuType = "standard", zoneSlug }: HeaderProps)
   useEffect(() => {
     setMobileOpen(false);
     setExpandedSubmenu(null);
+
+    let cancelled = false;
+    const rafId = requestAnimationFrame(() => {
+      setTimeout(() => {
+        if (cancelled) return;
+        (window as unknown as { __GRIP_LEAF_HYDRATED_PATH__?: string }).__GRIP_LEAF_HYDRATED_PATH__ =
+          window.location.pathname;
+        window.dispatchEvent(
+          new CustomEvent("grip:leaf-hydrated", { detail: { pathname: window.location.pathname } })
+        );
+      }, 0);
+    });
+
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(rafId);
+    };
   }, [pathname]);
 
   const isActive = (...paths: string[]) =>

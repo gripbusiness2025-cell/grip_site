@@ -45,6 +45,17 @@ export async function GET(req: NextRequest) {
     const json = await res.json();
     const raw = json.data || json.member || json;
 
+    if (
+      !raw ||
+      (raw.isDelete !== undefined && Number(raw.isDelete) === 1) ||
+      (raw.isActive !== undefined && Number(raw.isActive) !== 1 && raw.isActive !== true) ||
+      (raw.status !== undefined &&
+        String(raw.status).trim() !== "" &&
+        String(raw.status).toLowerCase().trim() !== "active")
+    ) {
+      return NextResponse.json({ member: null }, { status: 404 });
+    }
+
     const member = {
       _id:          raw._id || raw.id || memberId,
       name:         raw.name || raw.memberName || "—",

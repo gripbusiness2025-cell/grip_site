@@ -1,11 +1,10 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { usePathname } from "next/navigation";
+import { useEffect } from "react";
 
 declare global {
   interface Window {
-    __GRIP_HYDRATED__?: boolean;
+    __GRIP_LEAF_HYDRATED_PATH__?: string;
     __GRIP_SCRIPTS_LOADED__?: Promise<void>;
   }
 }
@@ -32,7 +31,6 @@ function loadScript(src: string): Promise<void> {
       resolve();
     };
     script.onerror = () => {
-      // Never block subsequent scripts if an optional plugin fails to load
       resolve();
     };
     document.body.appendChild(script);
@@ -69,43 +67,17 @@ function ensureVendorScripts(): Promise<void> {
     // Stage 3: CounterUp depends on jQuery + Waypoints
     await loadScript("/assets/js/jquery.counterup.min.js");
 
-    // Stage 4: Theme script (runs only after React hydration & all plugins are ready)
-    await loadScript("/assets/js/theme.js?v=hydrate2");
+    // Stage 4: Theme script (waits for leaf Suspense boundary hydration before mutating DOM)
+    await loadScript("/assets/js/theme.js?v=hydrate3");
   })();
 
   return window.__GRIP_SCRIPTS_LOADED__;
 }
 
 export default function ThemeScripts() {
-  const pathname = usePathname();
-  const initialMountRef = useRef(true);
-
   useEffect(() => {
-    let cancelled = false;
-
-    // Wait one animation frame + macrotask after React commits hydration
-    const rafId = requestAnimationFrame(() => {
-      setTimeout(() => {
-        if (cancelled) return;
-        window.__GRIP_HYDRATED__ = true;
-        ensureVendorScripts().then(() => {
-          if (cancelled) return;
-          if (initialMountRef.current) {
-            initialMountRef.current = false;
-            window.dispatchEvent(new CustomEvent("grip:hydrated", { detail: { pathname } }));
-          } else {
-            window.dispatchEvent(new CustomEvent("grip:route-change", { detail: { pathname } }));
-          }
-        });
-      }, 0);
-    });
-
-    return () => {
-      cancelled = true;
-      cancelAnimationFrame(rafId);
-    };
-  }, [pathname]);
+    ensureVendorScripts();
+  }, []);
 
   return null;
 }
-
