@@ -11,9 +11,12 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { zone, chapter } = await params;
+  const data = await getChapterMembers(chapter, zone);
+  const empty = data.found === true && data.members.length === 0;
   return withSeo(`/${zone}/${chapter}/members`, {
-    title: `GRIP ${toTitle(chapter)} Chapter – Members | ${toTitle(zone)}`,
-    description: `View all associates of the GRIP ${toTitle(chapter)} Chapter in ${toTitle(zone)}.`,
+    title: `GRIP ${toTitle(chapter)} Chapter Members & Phone Numbers | ${toTitle(zone)}`,
+    description: `Directory of GRIP ${toTitle(chapter)} Chapter members in ${toTitle(zone)}: names, companies and phone numbers of local business owners you can contact directly.`,
+    ...(empty ? { robots: { index: false, follow: true } } : {}),
   });
 }
 

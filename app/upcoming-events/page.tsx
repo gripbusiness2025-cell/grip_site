@@ -7,8 +7,9 @@ import UnderlineSvg from "@/components/UnderlineSvg";
 import { fetchWebsiteEvents } from "@/lib/websiteEvents";
 
 export const metadata: Metadata = withSeo("/upcoming-events", {
-  title: "Upcoming Events – GRIP India's 1st Digital Business Networking Forum",
-  description: "Stay updated with the latest upcoming events at GRIP.",
+  title: "GRIP Events | Business Networking Events in Chennai",
+  description:
+    "See upcoming GRIP events: business networking events, chapter launches and referral meetings in Chennai and online for entrepreneurs and business owners.",
 });
 
 export default async function UpcomingEvents() {

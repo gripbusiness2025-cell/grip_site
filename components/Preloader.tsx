@@ -11,7 +11,7 @@ export default function Preloader() {
 
     function done() {
       setProgress(100);
-      setTimeout(() => setVisible(false), 500);
+      setTimeout(() => setVisible(false), 150);
     }
 
     if (total === 0) {
@@ -26,7 +26,7 @@ export default function Preloader() {
       if (loaded === total) done();
     }
 
-    const timer = setTimeout(done, 2000);
+    const timer = setTimeout(done, 400);
 
     images.forEach((img) => {
       if (img.complete) {
@@ -49,7 +49,7 @@ export default function Preloader() {
           <div className="preloader__content text-center">
             <div className="preloader__logo">
                 <img
-                  src="/assets/griplogo.png"
+                  src="/assets/griplogo.webp"
                   alt="GRIP – The Business Forum logo"
                 className="logo-blink"
                 style={{ maxWidth: "180px", width: "100%", height: "auto", display: "block", margin: "0 auto", objectFit: "contain" }}

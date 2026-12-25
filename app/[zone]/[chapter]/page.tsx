@@ -12,8 +12,8 @@ interface Props {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { zone, chapter } = await params;
   return withSeo(`/${zone}/${chapter}`, {
-    title: `GRIP ${toTitle(chapter)} Chapter – ${toTitle(zone)} | India's 1st Digital Business Networking Forum`,
-    description: `Explore the GRIP ${toTitle(chapter)} Chapter in ${toTitle(zone)} — weekly networking meetings, chapter leadership, and associates.`,
+    title: `GRIP ${toTitle(chapter)} Chapter – Business Networking Group in ${toTitle(zone).replace(/ Zone$/, "")}`,
+    description: `Explore the GRIP ${toTitle(chapter)} Chapter in ${toTitle(zone)} — weekly business networking and referral meetings, chapter leadership and member contacts.`,
   });
 }
 

@@ -6,9 +6,9 @@ import SubNav from "@/components/SubNav";
 import UnderlineSvg from "@/components/UnderlineSvg";
 
 export const metadata: Metadata = withSeo("/about", {
-  title: "Why Choose GRIP – Digital Networking, Leadership, and Cross-Industry Growth",
+  title: "About GRIP Forum | Business Networking Organization in India",
   description:
-    "Discover why professionals choose GRIP – a platform for seamless digital networking, weekly leadership insights, and powerful cross-industry collaboration to fuel innovation.",
+    "GRIP is a paperless business networking organization in India. See how chapters, mentors and the GRIP app help business owners exchange referrals and grow.",
 });
 
 export default function About() {

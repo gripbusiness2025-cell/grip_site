@@ -55,7 +55,7 @@ export default function Header({ menuType = "standard", zoneSlug }: HeaderProps)
             <div className="col-lg-2">
               <div className="si__header__logo">
                 <Link href={zoneSlug ? `/${zoneSlug}/home` : "/"}>
-                  <img src="/assets/griplogo.png" alt="GRIP – The Business Forum logo" />
+                  <img src="/assets/griplogo.webp" alt="GRIP – The Business Forum logo" />
                 </Link>
               </div>
             </div>
@@ -83,7 +83,7 @@ export default function Header({ menuType = "standard", zoneSlug }: HeaderProps)
                                 zoneSlug ? `/${zoneSlug}/faq` : "/faq"
                               )}
                             >
-                              Become a Associate{" "}
+                              Become an Associate{" "}
                               <i className="fa-light fa-chevron-down"></i>
                             </Link>
                             <ul className="sub__menu">
@@ -93,7 +93,7 @@ export default function Header({ menuType = "standard", zoneSlug }: HeaderProps)
                                 </Link>
                               </li>
                               <li className={isActive(zoneSlug ? `/${zoneSlug}/enquiry` : "/enquiry") ? "current__item" : ""}>
-                                <Link href={zoneSlug ? `/${zoneSlug}/enquiry` : "/enquiry"}>Become a Associate</Link>
+                                <Link href={zoneSlug ? `/${zoneSlug}/enquiry` : "/enquiry"}>Become an Associate</Link>
                               </li>
                               <li className={isActive(zoneSlug ? `/${zoneSlug}/faq` : "/faq") ? "current__item" : ""}>
                                 <Link href={zoneSlug ? `/${zoneSlug}/faq` : "/faq"}>FAQ</Link>
@@ -166,7 +166,7 @@ export default function Header({ menuType = "standard", zoneSlug }: HeaderProps)
                                 "/faq"
                               )}
                             >
-                              Become a Associate{" "}
+                              Become an Associate{" "}
                               <i className="fa-light fa-chevron-down"></i>
                             </Link>
                             <ul className="sub__menu">
@@ -176,7 +176,7 @@ export default function Header({ menuType = "standard", zoneSlug }: HeaderProps)
                                 </Link>
                               </li>
                               <li className={isActive("/enquiry") ? "current__item" : ""}>
-                                <Link href="/enquiry">Become a Associate</Link>
+                                <Link href="/enquiry">Become an Associate</Link>
                               </li>
                               <li className={isActive("/faq") ? "current__item" : ""}>
                                 <Link href="/faq">FAQ</Link>
@@ -239,7 +239,7 @@ export default function Header({ menuType = "standard", zoneSlug }: HeaderProps)
                 <div className="content-inner">
                   <div className="logo">
                     <Link href={zoneSlug ? `/${zoneSlug}/home` : "/"}>
-                      <img src="/assets/griplogo.png" alt="GRIP – The Business Forum logo" />
+                      <img src="/assets/griplogo.webp" alt="GRIP – The Business Forum logo" />
                     </Link>
                   </div>
                   <div className="content-text">
@@ -303,7 +303,7 @@ export default function Header({ menuType = "standard", zoneSlug }: HeaderProps)
             className="grip__mobile__logo"
             onClick={() => setMobileOpen(false)}
           >
-            <img src="/assets/griplogo.png" alt="GRIP – The Business Forum logo" />
+            <img src="/assets/griplogo.webp" alt="GRIP – The Business Forum logo" />
           </Link>
           <button
             type="button"
@@ -340,7 +340,7 @@ export default function Header({ menuType = "standard", zoneSlug }: HeaderProps)
                         href={zoneSlug ? `/${zoneSlug}/membership-policies` : "/membership-policies"}
                         onClick={() => setMobileOpen(false)}
                       >
-                        Become a Associate
+                        Become an Associate
                       </Link>
                       <button
                         type="button"
@@ -366,7 +366,7 @@ export default function Header({ menuType = "standard", zoneSlug }: HeaderProps)
                             href={zoneSlug ? `/${zoneSlug}/enquiry` : "/enquiry"}
                             onClick={() => setMobileOpen(false)}
                           >
-                            Become a Associate
+                            Become an Associate
                           </Link>
                         </li>
                         <li>
@@ -427,7 +427,7 @@ export default function Header({ menuType = "standard", zoneSlug }: HeaderProps)
                   <li className={`has-submenu ${expandedSubmenu === "associate" ? "open" : ""}`}>
                     <div className="grip__mobile__link-row">
                       <Link href="/membership-policies" onClick={() => setMobileOpen(false)}>
-                        Become a Associate
+                        Become an Associate
                       </Link>
                       <button
                         type="button"
@@ -447,7 +447,7 @@ export default function Header({ menuType = "standard", zoneSlug }: HeaderProps)
                         </li>
                         <li>
                           <Link href="/enquiry" onClick={() => setMobileOpen(false)}>
-                            Become a Associate
+                            Become an Associate
                           </Link>
                         </li>
                         <li>

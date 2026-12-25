@@ -35,15 +35,9 @@ interface Member {
 function MemberCard({
   member,
   showRoleTop = false,
-  profileLink,
-  chapterName = "",
-  zoneName = ""
 }: {
   member: Member;
   showRoleTop?: boolean;
-  profileLink?: string;
-  chapterName?: string;
-  zoneName?: string;
 }) {
   const name = member.name || "—";
   const role = member.chapterRole || member.role || "";
@@ -52,12 +46,8 @@ function MemberCard({
   const phone = member.phone || "";
   const hasPhoto = !!member.photo;
 
-  const rawLink = (profileLink || member.profileLink || "").trim();
-  const websiteUrl = rawLink
-    ? (/^https?:\/\//i.test(rawLink) ? rawLink : `https://${rawLink}`)
-    : "";
-
-  const hrefUrl = `/member/${member._id}?name=${encodeURIComponent(name)}&company=${encodeURIComponent(company)}&role=${encodeURIComponent(role)}&email=${encodeURIComponent(email)}&phone=${encodeURIComponent(phone)}&photo=${encodeURIComponent(member.photo || "")}&chapter=${encodeURIComponent(chapterName)}&zone=${encodeURIComponent(zoneName)}&website=${encodeURIComponent(websiteUrl)}`;
+  // Only the id: email/phone must never be put in the URL
+  const hrefUrl = `/member/${member._id}`;
 
   const initials = name
     .split(" ")
@@ -75,7 +65,8 @@ function MemberCard({
         {hasPhoto ? (
           <img
             src={member.photo!}
-            alt=""
+            alt={company ? `${name} – ${company}` : name}
+            loading="lazy"
             className="chapter-member-photo"
             onError={(e) => {
               const el = e.target as HTMLImageElement;
@@ -107,9 +98,8 @@ function MemberCard({
           </div>
           <a
             href={hrefUrl}
-            target="_blank"
-            rel="noreferrer"
             className="chapter-view-profile"
+            aria-label={`View profile of ${name}`}
           >
             View Profile <i className="fa-solid fa-chevron-right" style={{ fontSize: "10px" }} />
           </a>
@@ -122,15 +112,9 @@ function MemberCard({
 function RoleGroup({
   title,
   members,
-  memberLinks = {},
-  chapterName = "",
-  zoneName = ""
 }: {
   title: string;
   members: Member[];
-  memberLinks?: Record<string, string>;
-  chapterName?: string;
-  zoneName?: string;
 }) {
   if (!members.length) return null;
   return (
@@ -142,9 +126,6 @@ function RoleGroup({
             <MemberCard
               key={m._id}
               member={m}
-              profileLink={memberLinks[m._id]}
-              chapterName={chapterName}
-              zoneName={zoneName}
             />
           ))}
         </div>
@@ -413,9 +394,6 @@ export default function ChapterDetail({
                         key={m._id}
                         member={m}
                         showRoleTop
-                        profileLink={memberLinks[m._id]}
-                        chapterName={chapterTitle}
-                        zoneName={zoneTitle}
                       />
                     ))}
                   </div>
@@ -425,23 +403,14 @@ export default function ChapterDetail({
             <RoleGroup
               title="Visitor Interaction Team"
               members={visitorTeam}
-              memberLinks={memberLinks}
-              chapterName={chapterTitle}
-              zoneName={zoneTitle}
             />
             <RoleGroup
               title="Associate Committee"
               members={assocCom}
-              memberLinks={memberLinks}
-              chapterName={chapterTitle}
-              zoneName={zoneTitle}
             />
             <RoleGroup
               title="Coordinator Team"
               members={coordTeam}
-              memberLinks={memberLinks}
-              chapterName={chapterTitle}
-              zoneName={zoneTitle}
             />
           </div>
         </section>
@@ -458,9 +427,6 @@ export default function ChapterDetail({
                   <MemberCard
                     key={m._id}
                     member={m}
-                    profileLink={memberLinks[m._id]}
-                    chapterName={chapterTitle}
-                    zoneName={zoneTitle}
                   />
                 ))}
               </div>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MAIN_ZONE } from "@/lib/seo";
 
 export default function Footer() {
   return (
@@ -87,7 +88,13 @@ export default function Footer() {
                     <Link href="/membership-policies">Associate Policies</Link>
                   </li>
                   <li>
-                    <Link href="/enquiry">Become a Associate</Link>
+                    <Link href={`/${MAIN_ZONE}`}>Chennai Chapters</Link>
+                  </li>
+                  <li>
+                    <Link href={`/${MAIN_ZONE}/aram/members`}>Member Directory</Link>
+                  </li>
+                  <li>
+                    <Link href="/enquiry">Become an Associate</Link>
                   </li>
                   <li>
                     <Link href="/faq">FAQ</Link>

@@ -8,6 +8,9 @@ export const LOGO_URL = `${SITE_URL}/assets/images/logo/logo-grip.jpg`;
 
 const API = "https://api.gripforum.com/api";
 
+/** Main zone, used for site-wide links to chapters. Update if the zone is renamed (and add a redirect). */
+export const MAIN_ZONE = "chennai-t-nagar-zone";
+
 /** How long (seconds) server-side API data is cached before it is refetched. */
 export const REVALIDATE_SECONDS = 300;
 
@@ -117,6 +120,16 @@ export async function lookupChapter(zoneSlug: string, chapterSlug: string): Prom
   return { status: chapter ? "found" : "missing", chapter };
 }
 
+/**
+ * Number of photo albums with pictures in a chapter gallery, or null when the
+ * API could not be reached. Used to keep empty galleries out of search results.
+ */
+export async function getGalleryPhotoCount(chapterId: string): Promise<number | null> {
+  const json = await getJson(`${API}/public/gallery/chapters/${chapterId}`);
+  if (!json || !Array.isArray(json.data)) return null;
+  return json.data.reduce((n: number, a: any) => n + (Array.isArray(a.images) ? a.images.length : 0), 0);
+}
+
 /** Zone events from the API (purpose "event"), or null if unreachable. */
 export async function getZoneEvents(zoneSlug: string): Promise<any[] | null> {
   const json = await getJson(`${API}/public/chapters/events?zone=${encodeURIComponent(zoneSlug)}`);
@@ -143,6 +156,16 @@ export function organizationLd() {
     alternateName: "Global Referral Interacting Platform",
     url: SITE_URL,
     logo: LOGO_URL,
+    telephone: "+919841012721",
+    email: "care@gripforum.com",
+    areaServed: ["Chennai", "Tamil Nadu", "India"],
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "membership enquiries",
+      telephone: "+919841012721",
+      email: "care@gripforum.com",
+      areaServed: "IN",
+    },
     sameAs: [
       "https://www.facebook.com/gripbusinessforum",
       "https://www.instagram.com/gripbusinessforum/",

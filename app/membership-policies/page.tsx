@@ -5,8 +5,9 @@ import Footer from "@/components/Footer";
 import Breadcrumb from "@/components/Breadcrumb";
 
 export const metadata: Metadata = withSeo("/membership-policies", {
-  title: "Associate Policies – GRIP India's 1st Digital Business Networking Forum",
-  description: "GRIP Policies and Guidelines for Associates.",
+  title: "Associate Policies & Code of Conduct | GRIP Business Forum",
+  description:
+    "Read the GRIP associate policies: guidelines on attendance, referrals, conduct and membership for every business networking chapter member.",
 });
 
 export default function MembershipPolicies() {

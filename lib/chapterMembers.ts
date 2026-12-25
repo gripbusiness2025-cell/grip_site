@@ -107,6 +107,7 @@ export async function getChapterMembers(chapterSlug: string, zoneSlug: string): 
 
     let bgImage: { docPath: string; docName: string } | null = null;
     let memberLinks: { memberId: string; profileLink: string }[] = [];
+    let publicOk = false;
 
     try {
       const pubRes = await tryFetch(
@@ -115,6 +116,7 @@ export async function getChapterMembers(chapterSlug: string, zoneSlug: string): 
       if (pubRes) {
         const pubJson = await pubRes.json();
         if (pubJson.success) {
+          publicOk = true;
           headTableRoles = pubJson.headTable  || [];
           associateList  = pubJson.associates || [];
           bgImage        = pubJson.chapterInfo?.bgImage || null;
@@ -123,6 +125,11 @@ export async function getChapterMembers(chapterSlug: string, zoneSlug: string): 
       }
     } catch {
       // public endpoint not deployed yet — fall through to legacy data
+    }
+
+    // Neither member source answered: report "unreachable", not "no members"
+    if (!publicOk && !chapterRes) {
+      return { members: [], total: 0, chapterInfo: null, found: null };
     }
 
     // ── 4. Normalise members ───────────────────────────────────────────────

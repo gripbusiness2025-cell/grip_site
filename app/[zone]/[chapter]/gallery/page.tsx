@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Footer from "@/components/Footer";
 import ChapterGalleryPage from "@/components/ChapterGalleryPage";
 import JsonLd from "@/components/JsonLd";
-import { breadcrumbLd, toTitle, withSeo } from "@/lib/seo";
+import { breadcrumbLd, getGalleryPhotoCount, lookupChapter, toTitle, withSeo } from "@/lib/seo";
 
 interface Props {
   params: Promise<{ zone: string; chapter: string }>;
@@ -10,9 +10,12 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { zone, chapter } = await params;
+  const { chapter: found } = await lookupChapter(zone, chapter);
+  const empty = found ? (await getGalleryPhotoCount(found._id)) === 0 : false;
   return withSeo(`/${zone}/${chapter}/gallery`, {
     title: `Gallery – GRIP ${toTitle(chapter)} Chapter | ${toTitle(zone)}`,
     description: `Photo gallery of the GRIP ${toTitle(chapter)} Chapter in ${toTitle(zone)}.`,
+    ...(empty ? { robots: { index: false, follow: true } } : {}),
   });
 }
 

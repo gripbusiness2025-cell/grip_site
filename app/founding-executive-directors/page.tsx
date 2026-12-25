@@ -6,8 +6,9 @@ import Breadcrumb from "@/components/Breadcrumb";
 import SubNav from "@/components/SubNav";
 
 export const metadata: Metadata = withSeo("/founding-executive-directors", {
-  title: "Founding Executive Directors – GRIP India's 1st Digital Business Networking Forum",
-  description: "Meet the Founding Executive Directors of GRIP.",
+  title: "Founding Executive Directors | GRIP Business Forum",
+  description:
+    "Meet the Founding Executive Directors of GRIP Business Forum, who guide its business networking chapters, members and referral culture in Chennai.",
 });
 
 const members = [

@@ -17,7 +17,7 @@ export default function ZoneEnquiry({ params }: Props) {
   return (
     <>
       <Header menuType="zone" zoneSlug={zoneSlug} />
-      <Breadcrumb title="Enquiry Us" />
+      <Breadcrumb title="Enquire With Us" />
 
       <div className="si__contact__area pb-120 pt-120">
         <div className="container">

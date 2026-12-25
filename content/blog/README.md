@@ -29,6 +29,6 @@ draft: false                 (true hides the post from the site)
    - `## Heading` for sections (the post title is already the page's H1, so don't add another `#` heading)
    - `- item` for bullet lists, `1. item` for numbered lists
    - `**bold**`, `[link text](/enquiry)`
-4. Commit and push. Netlify rebuilds the site and the post appears on /blog and in the sitemap.
+4. Commit and push. Once the site is rebuilt, the post appears on /blog and in the sitemap.
 
 Pictures for posts can go in `public/assets/images/blog/` and be referenced as `/assets/images/blog/name.jpg`.

@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useParams, useSearchParams } from "next/navigation";
+import { useState } from "react";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -29,66 +28,28 @@ interface MemberProfile {
 
 export type { MemberProfile };
 
-export default function MemberProfileClient({ initialMember }: { initialMember?: MemberProfile }) {
-  const { id } = useParams<{ id: string }>();
-  const searchParams = useSearchParams();
-  // initialMember comes from the server so the profile is in the first HTML
-  const [member, setMember] = useState<MemberProfile | null>(initialMember || null);
-  const [loading, setLoading] = useState(!initialMember);
-  const [notFound, setNotFound] = useState(false);
+interface Props {
+  member: MemberProfile;
+  /** 10-digit number, or "" when the member has no valid one */
+  phone: string;
+  displayName: string;
+  area: string;
+  chapterName: string;
+  chapterPath: string;
+  related: { id: string; name: string; company: string }[];
+}
+
+export default function MemberProfileClient({
+  member,
+  phone,
+  displayName,
+  area,
+  chapterName,
+  chapterPath,
+  related,
+}: Props) {
   const [photoError, setPhotoError] = useState(false);
   const [logoError, setLogoError] = useState(false);
-
-  const queryName = searchParams.get("name") || "";
-  const queryCompany = searchParams.get("company") || "";
-  const queryRole = searchParams.get("role") || "";
-  const queryEmail = searchParams.get("email") || "";
-  const queryPhone = searchParams.get("phone") || "";
-  const queryPhoto = searchParams.get("photo") || "";
-  const queryChapter = searchParams.get("chapter") || "";
-  const queryZone = searchParams.get("zone") || "";
-  const queryWebsite = searchParams.get("website") || "";
-
-  useEffect(() => {
-    if (!id || initialMember) return;
-
-    if (queryName) {
-      setMember({
-        _id: id,
-        name: queryName,
-        company: queryCompany,
-        role: queryRole,
-        email: queryEmail,
-        phone: queryPhone,
-        photo: queryPhoto ? decodeURIComponent(queryPhoto) : null,
-        companyLogo: null,
-        address: "",
-        city: "",
-        state: "Tamilnadu",
-        pincode: "",
-        website: queryWebsite ? decodeURIComponent(queryWebsite) : "",
-        category: "",
-        subCategory: queryRole,
-        chapter: queryChapter,
-        zone: queryZone,
-        profileLink: queryWebsite ? decodeURIComponent(queryWebsite) : ""
-      });
-      setLoading(false);
-      return;
-    }
-
-    fetch(`/api/member-profile?id=${encodeURIComponent(id)}`)
-      .then((r) => r.json())
-      .then((json) => {
-        if (json.member) {
-          setMember(json.member);
-        } else {
-          setNotFound(true);
-        }
-      })
-      .catch(() => setNotFound(true))
-      .finally(() => setLoading(false));
-  }, [id, initialMember, queryName, queryCompany, queryRole, queryEmail, queryPhone, queryPhoto, queryChapter, queryZone, queryWebsite]);
 
   const initials = member
     ? member.name
@@ -100,10 +61,10 @@ export default function MemberProfileClient({ initialMember }: { initialMember?:
     : "";
 
   const fullAddress = [
-    member?.address,
-    member?.city || (member?.zone ? member.zone.replace(/zone/i, "").trim() : ""),
-    member?.state || "Tamilnadu",
-    member?.pincode,
+    member.address,
+    member.city || (member.zone ? member.zone.replace(/zone/i, "").trim() : ""),
+    member.state || "Tamilnadu",
+    member.pincode,
   ]
     .filter(Boolean)
     .join(", ");
@@ -112,23 +73,6 @@ export default function MemberProfileClient({ initialMember }: { initialMember?:
     <>
       <Header />
       <div className="mp-page">
-        {loading && (
-          <div className="mp-loading">
-            <div className="mp-spinner" />
-            <p>Loading profile…</p>
-          </div>
-        )}
-
-        {!loading && notFound && (
-          <div className="mp-not-found">
-            <i className="fa-solid fa-user-slash" />
-            <h2>Profile not found</h2>
-            <p>This member profile is not available.</p>
-            <Link href="/" className="mp-back-btn">← Back to Home</Link>
-          </div>
-        )}
-
-        {!loading && member && (
           <>
             {/* ── Top White Section ── */}
             <div className="mp-top-section">
@@ -139,7 +83,7 @@ export default function MemberProfileClient({ initialMember }: { initialMember?:
                   {member.photo && !photoError ? (
                     <img
                       src={member.photo}
-                      alt={member.name}
+                      alt={member.company ? `${displayName} – ${member.company}` : displayName}
                       className="mp-hero-photo"
                       onError={() => setPhotoError(true)}
                     />
@@ -161,6 +105,12 @@ export default function MemberProfileClient({ initialMember }: { initialMember?:
                   </p>
                 )}
               </div>
+
+              {phone && (
+                <p className="mp-phone">
+                  <a href={`tel:+91${phone}`}>{phone}</a>
+                </p>
+              )}
 
               {/* Action Buttons */}
               <div className="mp-actions">
@@ -219,7 +169,7 @@ export default function MemberProfileClient({ initialMember }: { initialMember?:
                     )}
                   </div>
                   <div className="mp-bcard-details">
-                    <p className="mp-bcard-name">Mr. {member.name}</p>
+                    <p className="mp-bcard-name">{member.name}</p>
                     {member.company  && <p className="mp-bcard-company">{member.company}</p>}
                     {fullAddress     && <p className="mp-bcard-address">{fullAddress}</p>}
                     {member.website  && (
@@ -236,6 +186,27 @@ export default function MemberProfileClient({ initialMember }: { initialMember?:
                   </div>
                 </div>
 
+                {/* Contact details as plain text, so the number can be found in search */}
+                <section className="mp-about">
+                  <h2>Contact {displayName}</h2>
+                  <p>
+                    {displayName}
+                    {member.company ? ` of ${member.company}` : ""} is a member of the{" "}
+                    <Link href={chapterPath}>{chapterName}</Link>, a business networking group in {area}.
+                    {phone && (
+                      <>
+                        {" "}To reach {displayName}, call{" "}
+                        <a href={`tel:+91${phone}`}>{`+91 ${phone.slice(0, 5)} ${phone.slice(5)}`}</a>.
+                      </>
+                    )}
+                  </p>
+                  <dl>
+                    {phone && (<><dt>Phone number</dt><dd><a href={`tel:+91${phone}`}>{phone}</a></dd></>)}
+                    {member.company && (<><dt>Company</dt><dd>{member.company}</dd></>)}
+                    <dt>Area</dt><dd>{area}, Tamil Nadu</dd>
+                  </dl>
+                </section>
+
                 {/* Chapter & Zone Info */}
                 {(member.chapter || member.zone) && (
                   <div className="mp-chapter-info">
@@ -247,6 +218,20 @@ export default function MemberProfileClient({ initialMember }: { initialMember?:
                   </div>
                 )}
 
+                {related.length > 0 && (
+                  <section className="mp-about">
+                    <h2>More members of {chapterName}</h2>
+                    <ul>
+                      {related.map((r) => (
+                        <li key={r.id}>
+                          <Link href={`/member/${r.id}`}>{r.name}</Link>
+                          {r.company ? ` – ${r.company}` : ""}
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+
                 {/* Back Button */}
                 <div className="mp-footer">
                   <button onClick={() => window.history.back()} className="mp-back-btn">
@@ -256,7 +241,6 @@ export default function MemberProfileClient({ initialMember }: { initialMember?:
               </div>
             </div>
           </>
-        )}
       </div>
       <Footer />
 
@@ -267,15 +251,6 @@ export default function MemberProfileClient({ initialMember }: { initialMember?:
         .mp-top-section { background: #fff; width: 100%; display: flex; flex-direction: column; align-items: center; padding-bottom: 24px; }
         .mp-bottom-section { background: #f5f5f5; width: 100%; padding: 24px 16px 60px; display: flex; flex-direction: column; align-items: center; }
         .mp-content-container { width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 20px; }
-
-        /* ── Loaders ── */
-        .mp-loading { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 80px 20px; color: #888; width: 100%; }
-        .mp-spinner { width: 44px; height: 44px; border: 3px solid #e0e0e0; border-top-color: #c1272d; border-radius: 50%; animation: mp-spin .8s linear infinite; }
-        @keyframes mp-spin { to { transform: rotate(360deg); } }
-
-        .mp-not-found { text-align: center; padding: 80px 20px; color: #888; width: 100%; }
-        .mp-not-found i { font-size: 3rem; color: #ccc; margin-bottom: 16px; display: block; }
-        .mp-not-found h2 { font-size: 1.4rem; color: #444; margin-bottom: 8px; }
 
         /* ── Hero ── */
         .mp-hero { position: relative; width: 100%; height: 160px; background: #9e9e9e; display: flex; justify-content: center; }
@@ -289,6 +264,20 @@ export default function MemberProfileClient({ initialMember }: { initialMember?:
         .mp-name { font-size: 1.5rem; font-weight: 800; color: #c1272d; margin-bottom: 6px; letter-spacing: .5px; }
         .mp-company { font-size: 14px; font-weight: 700; color: #c1272d; margin-bottom: 4px; }
         .mp-category { font-size: 14px; color: #555; margin: 0; }
+
+        .mp-phone { margin: 0 0 16px; font-size: 1.25rem; font-weight: 700; }
+        .mp-phone a { color: #222; text-decoration: none; }
+
+        /* ── Contact text + related members ── */
+        .mp-about { background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,.04); border: 1px solid #eaeaea; font-size: 14px; color: #555; }
+        .mp-about h2 { font-size: 1.05rem; font-weight: 700; color: #222; margin-bottom: 10px; }
+        .mp-about p { margin-bottom: 14px; line-height: 1.6; }
+        .mp-about a { color: #c1272d; font-weight: 600; text-decoration: none; }
+        .mp-about a:hover { text-decoration: underline; }
+        .mp-about dl { display: grid; grid-template-columns: 120px 1fr; gap: 6px 12px; margin: 0; }
+        .mp-about dt { font-weight: 600; color: #222; }
+        .mp-about dd { margin: 0; overflow-wrap: anywhere; }
+        .mp-about ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 
         /* ── Action buttons ── */
         .mp-actions { display: flex; justify-content: center; gap: 20px; width: 100%; }

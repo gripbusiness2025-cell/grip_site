@@ -41,8 +41,6 @@ export default function RootLayout({
         <meta name="google-site-verification" content="sSX4guOTj4uhXok61FgRXlN2MoyH6wZGgXFvX-gi7GQ" />
         <link rel="icon" type="image/jpeg" href="/assets/images/logo/logo-grip.jpg" />
         <link rel="shortcut icon" href="/assets/images/logo/logo-grip.jpg" />
-        {/* Preload above-the-fold images */}
-        <link rel="preload" as="image" href="https://res.cloudinary.com/dq6gr5zjc/image/upload/v1784264144/about_udd7zm.jpg" />
         <link href="/assets/css/bootstrap.min.css" rel="stylesheet" />
         <link href="/assets/css/theme-default.css" rel="stylesheet" />
         <link href="/assets/css/font-awesome-pro.css" rel="stylesheet" />

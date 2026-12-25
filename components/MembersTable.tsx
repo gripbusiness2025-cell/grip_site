@@ -72,7 +72,8 @@ export default function MembersTable({
       const q = search.toLowerCase();
       return (
         (m.name    || "").toLowerCase().includes(q) ||
-        (m.company || "").toLowerCase().includes(q)
+        (m.company || "").toLowerCase().includes(q) ||
+        (m.phone   || "").includes(q)
       );
     })
     .sort((a, b) => {
@@ -114,7 +115,7 @@ export default function MembersTable({
               <input
                 type="text"
                 className="mt-search"
-                placeholder="Search by name or company…"
+                placeholder="Search by name, company or phone…"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
@@ -155,9 +156,15 @@ export default function MembersTable({
                   {filtered.map((m, i) => (
                     <tr key={m._id} className={i % 2 === 0 ? "row-even" : ""}>
                       <td className="td-num">{i + 1}</td>
-                      <td className="td-name">{m.name || "—"}</td>
+                      <td className="td-name">
+                        {/^[a-f0-9]{24}$/i.test(m._id) ? (
+                          <Link href={`/member/${m._id}`} style={{ color: "inherit" }}>{m.name || "—"}</Link>
+                        ) : (
+                          m.name || "—"
+                        )}
+                      </td>
                       <td>{m.company || "—"}</td>
-                      <td>{m.phone || "—"}</td>
+                      <td>{m.phone ? <a href={`tel:${m.phone}`} style={{ color: "inherit" }}>{m.phone}</a> : "—"}</td>
                       <td>
                         {m.email ? (
                           <a href={`mailto:${m.email}`} className="td-mail" title={m.email}>

@@ -29,8 +29,11 @@ const PAGES: Record<string, { title: (z: string) => string; description: (z: str
   },
 };
 
+/** Zone pages whose content repeats a main page: that main page is the canonical. */
+const CANONICAL: Record<string, string> = { home: "/", faq: "/faq", "membership-policies": "/membership-policies" };
+
 export async function zoneSubpageMetadata(params: Promise<{ zone: string }>, page: keyof typeof PAGES): Promise<Metadata> {
   const { zone } = await params;
   const z = toTitle(zone);
-  return withSeo(`/${zone}/${page}`, { title: PAGES[page].title(z), description: PAGES[page].description(z) });
+  return withSeo(CANONICAL[page] || `/${zone}/${page}`, { title: PAGES[page].title(z), description: PAGES[page].description(z) });
 }

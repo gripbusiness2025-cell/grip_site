@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { withSeo } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Breadcrumb from "@/components/Breadcrumb";
 
 export const metadata: Metadata = withSeo("/faq", {
-  title: "FAQ – GRIP India's 1st Digital Business Networking Forum",
-  description: "Frequently asked questions about GRIP networking platform.",
+  title: "GRIP FAQ | How Our Business Referral Network Works",
+  description:
+    "Answers to common questions about GRIP: how the business referral network works, the benefits of joining a chapter, the GRIP app, training and mentoring.",
 });
 
 const faqs = [
@@ -45,6 +47,17 @@ const faqs = [
 export default function FAQ() {
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((f) => ({
+            "@type": "Question",
+            name: f.question,
+            acceptedAnswer: { "@type": "Answer", text: f.answer },
+          })),
+        }}
+      />
       <Header />
       <Breadcrumb title="FAQ" />
 

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL, getChapterList, slugify, visibleZoneChapters, zoneSlugs } from "@/lib/seo";
-import { getAllMembers, isMemberId } from "@/lib/members";
+import { MAIN_ZONE, SITE_URL, getChapterList, getGalleryPhotoCount, slugify, visibleZoneChapters, zoneSlugs } from "@/lib/seo";
+import { getAllMembers, isMemberId, isTestMember } from "@/lib/members";
 import { getAllPosts } from "@/lib/blog";
 
 // Rebuilt at most once an hour, so new zones, chapters and members appear automatically
@@ -20,22 +20,20 @@ const STATIC_PAGES = [
   "/faq",
   "/careers",
   "/contact",
-  "/head-legal-training",
   "/policies",
   "/privacy",
   "/terms",
 ];
 
-const ZONE_SUBPAGES = ["", "/home", "/events", "/membership-policies", "/enquiry", "/faq", "/contact"];
+// /home, /faq and /membership-policies repeat the main pages (canonical points there)
+const ZONE_SUBPAGES = ["", "/events", "/enquiry", "/contact"];
 
-// Used only if the API is down when the sitemap is built (same URLs as the old static sitemap)
-const FALLBACK = [{ zone: "chennai-west-zone", chapters: ["aram"] }];
+// Used only if the API is down when the sitemap is built (main zone only)
+const FALLBACK = [{ zone: MAIN_ZONE, chapters: [{ slug: "aram", id: "" }] }];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = new Date();
   const urls: MetadataRoute.Sitemap = STATIC_PAGES.map((p) => ({
     url: `${SITE_URL}${p === "/" ? "" : p}`,
-    lastModified: now,
     changeFrequency: p === "/" || p === "/upcoming-events" ? "weekly" : "monthly",
     priority: p === "/" ? 1 : 0.7,
   }));
@@ -44,18 +42,27 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const zones = list
     ? zoneSlugs(list).map((z) => ({
         zone: z.slug,
-        chapters: visibleZoneChapters(list, z.slug).map((c) => slugify(c.chapterName)),
+        chapters: visibleZoneChapters(list, z.slug).map((c) => ({ slug: slugify(c.chapterName), id: c._id })),
       }))
     : FALLBACK;
 
+  const members = (await getAllMembers()) || [];
+  const chaptersWithMembers = new Set(members.map((m) => m.chapterPath));
+
   for (const { zone, chapters } of zones) {
     for (const sub of ZONE_SUBPAGES) {
-      urls.push({ url: `${SITE_URL}/${zone}${sub}`, lastModified: now, changeFrequency: "weekly", priority: sub === "" ? 0.8 : 0.6 });
+      urls.push({ url: `${SITE_URL}/${zone}${sub}`, changeFrequency: "weekly", priority: sub === "" ? 0.8 : 0.6 });
     }
-    for (const ch of chapters) {
-      urls.push({ url: `${SITE_URL}/${zone}/${ch}`, lastModified: now, changeFrequency: "weekly", priority: 0.8 });
-      urls.push({ url: `${SITE_URL}/${zone}/${ch}/members`, lastModified: now, changeFrequency: "weekly", priority: 0.6 });
-      urls.push({ url: `${SITE_URL}/${zone}/${ch}/gallery`, lastModified: now, changeFrequency: "monthly", priority: 0.5 });
+    for (const { slug, id } of chapters) {
+      const path = `/${zone}/${slug}`;
+      urls.push({ url: `${SITE_URL}${path}`, changeFrequency: "weekly", priority: 0.8 });
+      // Empty member lists and galleries are noindex, so leave them out here too
+      if (chaptersWithMembers.has(path)) {
+        urls.push({ url: `${SITE_URL}${path}/members`, changeFrequency: "weekly", priority: 0.7 });
+      }
+      if (id && (await getGalleryPhotoCount(id))) {
+        urls.push({ url: `${SITE_URL}${path}/gallery`, changeFrequency: "monthly", priority: 0.5 });
+      }
     }
   }
 
@@ -68,12 +75,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
-  const members = (await getAllMembers()) || [];
   const seen = new Set<string>();
   for (const m of members) {
-    if (!isMemberId(m._id) || seen.has(m._id)) continue;
+    if (!isMemberId(m._id) || seen.has(m._id) || isTestMember(m)) continue;
     seen.add(m._id);
-    urls.push({ url: `${SITE_URL}/member/${m._id}`, lastModified: now, changeFrequency: "monthly", priority: 0.5 });
+    urls.push({ url: `${SITE_URL}/member/${m._id}`, changeFrequency: "weekly", priority: 0.8 });
   }
 
   return urls;

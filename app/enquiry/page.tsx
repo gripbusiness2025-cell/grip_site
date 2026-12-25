@@ -5,8 +5,9 @@ import Footer from "@/components/Footer";
 import Breadcrumb from "@/components/Breadcrumb";
 
 export const metadata: Metadata = withSeo("/enquiry", {
-  title: "Enquiry – GRIP India's 1st Digital Business Networking Forum",
-  description: "Enquire about becoming a GRIP associate.",
+  title: "Join a Business Networking Group in Chennai | GRIP Enquiry",
+  description:
+    "Want to join a business networking group in Chennai? Send an enquiry to become a GRIP associate, visit a chapter meeting and start exchanging referrals.",
 });
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_PHP_BACKEND_URL || "https://gripforum.com";
@@ -15,7 +16,7 @@ export default function Enquiry() {
   return (
     <>
       <Header />
-      <Breadcrumb title="Enquiry Us" />
+      <Breadcrumb title="Enquire With Us" />
 
       <div className="si__contact__area pb-120 pt-120">
         <div className="container">

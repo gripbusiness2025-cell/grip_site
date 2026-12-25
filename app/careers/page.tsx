@@ -5,8 +5,9 @@ import Footer from "@/components/Footer";
 import SubNav from "@/components/SubNav";
 
 export const metadata: Metadata = withSeo("/careers", {
-  title: "Careers – GRIP India's 1st Digital Business Networking Forum",
-  description: "Join the GRIP team. Explore career opportunities at GRIP.",
+  title: "Careers at GRIP Business Forum | Join Our Team",
+  description:
+    "Explore careers at GRIP Business Forum and help business owners grow through networking. See why people join our team and how to apply.",
 });
 
 const benefits = [

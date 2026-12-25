@@ -4,9 +4,9 @@ import HomePage from "@/components/HomePage";
 import { fetchWebsiteEvents } from "@/lib/websiteEvents";
 
 export const metadata: Metadata = withSeo("/", {
-  title: "GRIP – Global Referral Interacting Platform for Professional Networking",
+  title: "Business Networking in Chennai | GRIP Business Forum",
   description:
-    "GRIP is a global referral-based networking platform fostering ethical collaboration, structured business growth, and meaningful professional connections.",
+    "GRIP Forum is a business referral network in Chennai. Join a business networking group, meet local business owners every week and exchange quality referrals.",
 });
 
 export default async function Home() {

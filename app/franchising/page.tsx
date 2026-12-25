@@ -5,9 +5,9 @@ import Footer from "@/components/Footer";
 import UnderlineSvg from "@/components/UnderlineSvg";
 
 export const metadata: Metadata = withSeo("/franchising", {
-  title: "GRIP Franchising – Grow With Us Across India and Beyond",
+  title: "Franchise Business Opportunity in Chennai | GRIP Franchising",
   description:
-    "GRIP Franchising – exceptional franchising opportunities across India and globally with proven business strategies and comprehensive support.",
+    "Looking for a franchise business in Chennai? Run GRIP business networking chapters in your region with a proven model, brand and end-to-end support.",
 });
 
 const franchiseReasons = [

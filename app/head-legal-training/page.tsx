@@ -8,6 +8,8 @@ import SubNav from "@/components/SubNav";
 export const metadata: Metadata = withSeo("/head-legal-training", {
   title: "Head – Legal & Training – GRIP India's 1st Digital Business Networking Forum",
   description: "GRIP Head of Legal and Training – leadership driving compliance and learning.",
+  // Placeholder page: keep it out of search until the real profile is added
+  robots: { index: false, follow: true },
 });
 
 export default function HeadLegalTraining() {
@@ -39,16 +41,14 @@ export default function HeadLegalTraining() {
                 }}
               >
                 <p style={{ fontSize: "16px", color: "#666" }}>
-                  This section is managed through the GRIP admin system. Please
-                  visit the main website for the full profile.
+                  The full profile will be added here soon. For legal or training
+                  questions, please contact the GRIP team.
                 </p>
                 <a
-                  href="https://gripforum.com/grip_head_legal_training.php"
-                  target="_blank"
-                  rel="noreferrer"
+                  href="/contact"
                   className="si__btn mt-15 d-inline-block"
                 >
-                  View on GRIP Website
+                  Contact GRIP
                 </a>
               </div>
             </div>

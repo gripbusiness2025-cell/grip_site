@@ -9,7 +9,8 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { zone } = await params;
-  return withSeo(`/${zone}/home`, {
+  // Same content as the main home page, so that one is the canonical
+  return withSeo("/", {
     title: `GRIP ${toTitle(zone)} – Global Referral Interacting Platform`,
     description:
       "GRIP is a global referral-based networking platform fostering ethical collaboration, structured business growth, and meaningful professional connections.",

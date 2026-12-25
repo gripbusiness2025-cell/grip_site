@@ -5,8 +5,9 @@ import Footer from "@/components/Footer";
 import Breadcrumb from "@/components/Breadcrumb";
 
 export const metadata: Metadata = withSeo("/contact", {
-  title: "Contact – GRIP India's 1st Digital Business Networking Forum",
-  description: "Get in touch with GRIP. Contact us by phone or email.",
+  title: "Contact GRIP Business Forum, Chennai | +91 98410 12721",
+  description:
+    "Contact GRIP Business Forum in Chennai. Call +91 98410 12721 or email care@gripforum.com about membership, chapter visits, events and franchising.",
 });
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_PHP_BACKEND_URL || "https://gripforum.com";
