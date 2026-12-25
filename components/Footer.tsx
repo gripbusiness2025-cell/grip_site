@@ -73,6 +73,9 @@ export default function Footer() {
                   <li>
                     <Link href="/careers">Careers</Link>
                   </li>
+                  <li>
+                    <Link href="/blog">Blog</Link>
+                  </li>
                 </ul>
               </div>
             </div>

@@ -204,6 +204,11 @@ export default function Header({ menuType = "standard", zoneSlug }: HeaderProps)
                             </ul>
                           </li>
                           <li>
+                            <Link href="/blog" className={isActive("/blog")}>
+                              Blog
+                            </Link>
+                          </li>
+                          <li>
                             <Link href="/contact" className={isActive("/contact")}>
                               Contact
                             </Link>
@@ -486,6 +491,11 @@ export default function Header({ menuType = "standard", zoneSlug }: HeaderProps)
                         </li>
                       </ul>
                     )}
+                  </li>
+                  <li className={isActive("/blog")}>
+                    <Link href="/blog" onClick={() => setMobileOpen(false)}>
+                      Blog
+                    </Link>
                   </li>
                   <li className={isActive("/contact")}>
                     <Link href="/contact" onClick={() => setMobileOpen(false)}>
