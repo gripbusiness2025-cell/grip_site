@@ -106,6 +106,9 @@ export default function Footer() {
                     <Link href="/franchise-partners">Franchise Partners</Link>
                   </li>
                   <li>
+                    <Link href="/blog/best-referral-forum-in-tamil-nadu">Referral Forum Guide</Link>
+                  </li>
+                  <li>
                     <Link href="/franchising">Franchising</Link>
                   </li>
                   <li>

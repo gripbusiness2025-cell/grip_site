@@ -42,4 +42,4 @@ Because each person in the group usually represents a different profession, memb
 
 GRIP is a digital referral networking platform. Associates record referrals, one-to-one meetings, attendance and thank-you notes in the GRIP app, so every chapter can see the business it generates. Each chapter also has a mentor, and associates get regular training on giving and asking for referrals.
 
-Want to see a business referral network in action? [Find an upcoming meeting](/upcoming-events) or [become an associate](/enquiry).
+Comparing groups? Use our checklist for the [best referral forum in Tamil Nadu](/blog/best-referral-forum-in-tamil-nadu). Want to see a business referral network in action? [Find an upcoming meeting](/upcoming-events) or [become an associate](/enquiry).

@@ -12,11 +12,12 @@ Rules for every post:
 
 | # | Done | Main keyword | Topic | Link to |
 |---|------|--------------|-------|---------|
-| 1 | [ ] | business networking group | What happens in a business networking group meeting | /enquiry |
-| 2 | [ ] | franchise business in chennai | Franchise business in Chennai: what to check before you invest | /franchising |
-| 3 | [ ] | networking events near me | How to find networking events near you in Chennai | /upcoming-events |
+| 0 | [x] | best referral forum in tamil nadu | Best referral forum in Tamil Nadu: how to choose (main guide, link to it from new posts) | /enquiry |
+| 1 | [x] | business networking group | What happens in a business networking group meeting | /enquiry |
+| 2 | [x] | franchise business in chennai | Franchise business in Chennai: what to check before you invest | /franchising |
+| 3 | [x] | networking events near me | How to find networking events near you in Chennai | /upcoming-events |
 | 4 | [ ] | entrepreneurs network | Why every new entrepreneur needs a network | /enquiry |
-| 5 | [ ] | bni alternative in chennai | GRIP and BNI: how to compare networking groups in Chennai | /about |
+| 5 | [x] | bni alternative in chennai | GRIP and BNI: how to compare networking groups in Chennai | /about |
 | 6 | [ ] | leads group | Leads group or referral group: what is the difference? | /faq |
 | 7 | [ ] | b2b networking | B2B networking for service businesses | /enquiry |
 | 8 | [ ] | business club in chennai | Business clubs in Chennai: types and how to choose | /about |

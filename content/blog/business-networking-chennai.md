@@ -40,6 +40,8 @@ GRIP is a referral-based business network built around chapters. Each chapter is
 
 GRIP also runs focused chapters, such as **GRIP NEXOR**, an exclusive chapter for young entrepreneurs aged 18 to 22.
 
+For a longer checklist, see our guide to choosing the [best referral forum in Tamil Nadu](/blog/best-referral-forum-in-tamil-nadu).
+
 ## Try a meeting before you decide
 
 The best way to judge any business networking group in Chennai is to sit in on a meeting. Check our [upcoming events](/upcoming-events) for the next open meeting, or [send an enquiry](/enquiry) and we will invite you to a chapter that has an opening for your profession.
